@@ -98,11 +98,11 @@ def run_command(message):
 
     args = message.text.split()[1:]
     if len(args) != 4:
-        bot.reply_to(message, "Usage: /run <IP> <port> <time> <threads>")
+        bot.reply_to(message, "Usage: /run <IP> <port> <time>")
         return
 
     ip, port, time_seconds, threads = args
-    command = f"./bgmi {ip} {port} {time_seconds} {threads}"
+    command = f"./bgmi {ip} {port} {time_seconds}"
     bot.reply_to(message, f"🚀Attack started on IP: {ip} Port: {port} Time: {time_seconds} seconds.")
     try:
         process = subprocess.run(command, shell=True, capture_output=True, text=True)
